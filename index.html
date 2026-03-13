@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا حبيبتي</title>
+    <style>
+        /* --- تنسيقات شاشة الباسورد --- */
+        #password-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        #password-overlay h2 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        #password-overlay input {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            text-align: center;
+            outline: none;
+            width: 250px;
+        }
+
+        #password-overlay button {
+            margin-top: 15px;
+            padding: 10px 30px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .error-msg {
+            color: red;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* --- التنسيقات العامة --- */
+        body {
+            font-family: 'Cairo', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f5;
+            color: #444;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hero {
+            height: 100vh;
+            background: url('main.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.2); 
+        }
+
+        .gift-container {
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gift-card {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 25px;
+            border: 4px dashed #ff69b4;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .gift-card h2 { color: #ff1493; margin-bottom: 20px; font-size: 2.2rem; }
+        .gift-card p { font-size: 1.3rem; line-height: 1.8; margin-bottom: 20px; }
+
+        .gallery-section {
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery img:hover { transform: scale(1.03); }
+
+        .falling-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            background-color: #ff69b4;
+            width: 15px;
+            height: 15px;
+            transform: rotate(-45deg);
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            background-color: #ff69b4;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+        }
+
+        .heart::before { top: -7.5px; left: 0; }
+        .heart::after { top: 0; left: 7.5px; }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(-45deg); opacity: 0; }
+        }
+
+        footer {
+            background: #ff69b4;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="password-overlay">
+        <span style="font-size: 50px;">🔐</span>
+        <h2>اكتبي التاريخ السري (يوم/شهر/سنة)</h2>
+        <input type="text" id="passwordInput" placeholder="14/3/2005">
+        <p id="error-message" class="error-msg">التاريخ غلط يا بومة! ركزي 😂</p>
+        <button onclick="checkPassword()">دخول للمفاجأة 💖</button>
+    </div>
+
+    <div id="video-container" style="display:none;">
+        <iframe id="birthdayVideo" 
+            src="https://www.youtube.com/embed/93I_Y_mS_a0?enablejsapi=1" 
+            allow="autoplay">
+        </iframe>
+    </div>
+
+    <div class="falling-hearts">
+        <div class="heart" style="left: 5%; animation-duration: 6s;"></div>
+        <div class="heart" style="left: 25%; animation-duration: 8s;"></div>
+        <div class="heart" style="left: 45%; animation-duration: 5s;"></div>
+        <div class="heart" style="left: 65%; animation-duration: 7s;"></div>
+        <div class="heart" style="left: 85%; animation-duration: 6s;"></div>
+    </div>
+
+    <section class="hero"></section>
+
+    <section class="gift-container">
+        <div class="gift-card">
+            <span style="font-size: 60px;">🎁</span>
+            <h2>اقري دي</h2>
+            <p>كل سنه وانتي طيبه يقلبي اول سنه لينا سوا وانشاء الله العمر كلو مع بعض دي اول مره اقولهالك بس عايز اقولك اني بحبك من فتره بس خلاص هثولك دلوقتي عادي وعايز اقولك انك انتي ربنا بعتك ليا ف اكتر وقت كنت محتاجك فيه ربنا يخليكي ليا واشوفك ديما اسعد وحده ف الدنيا وتحققي كل الي نفسك في بحبك يبومه ❤❤❤❤❤❤❤?🎂🫂!</p>
+            <p style="color: #ff69b4; font-weight: bold; font-size: 1.5rem;">علي ♥</p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <h2 style="color: #d02090; font-size: 2.5rem; margin-bottom: 40px;">بحب الصور دي ملكيش دعوه😂❤🎈</h2>
+        <div class="gallery">
+            <img src="img1.jpg" alt="1"> <img src="img2.jpg" alt="2">
+            <img src="img3.jpg" alt="3"> <img src="img4.jpg" alt="4">
+            <img src="img5.jpg" alt="5"> <img src="img6.jpg" alt="6">
+            <img src="img7.jpg" alt="7"> <img src="img8.jpg" alt="8">
+            <img src="img9.jpg" alt="9">
+        </div>
+    </section>
+
+    <footer>
+        <p>كل سنه وأنتِي معايا يحنون ♥♥🫂 2026</p>
+    </footer>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            const correctPass = "14/3/2005"; // الباسورد المطلوب
+            const overlay = document.getElementById('password-overlay');
+            const video = document.getElementById('birthdayVideo');
+
+            if (pass === correctPass) {
+                // إخفاء شاشة الباسورد
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 800);
+
+                // تشغيل الأغنية تلقائياً
+                video.src += "&autoplay=1"; 
+            } else {
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('passwordInput').value = "";
+            }
+        }
+
+        // إدخال بالضغط على Enter
+        document.getElementById('passwordInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>
+
